@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Код единства — народы России и их языковые семьи</title>
+<meta name="description" content="Интерактивный атлас народов России. В коллекции 20 народов и 7 языковых семей. Соберите свою открытку и проверьте себя в викторине.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⛓</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="index.html" title="На титульную страницу">
+      <span class="brand__mark">КЕ</span>
+      <span class="brand__text">Код единства<em>проект о народах России</em></span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#families">Языковые семьи</a>
+      <a href="#peoples">Народы</a>
+      <a href="#constructor">Собери код</a>
+      <a href="#quiz">Тест</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow">Фестиваль компьютерного творчества «Поколение IT» · тема 2026/27</p>
+        <h1>Код<br><span class="accent">единства</span></h1>
+        <p class="lead">
+          В нашей коллекции <b>20 народов и 7 языковых семей</b>. Узнайте, на каких
+          языках говорят в разных регионах, что там празднуют и какие ремёсла сохраняют.
+          Соберите из этих находок свою открытку.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#families">Открыть атлас</a>
+          <a class="btn btn--ghost" href="#constructor">Собрать открытку</a>
+        </div>
+        <dl class="stats">
+          <div><dt id="stat-peoples">0</dt><dd>народов в коллекции</dd></div>
+          <div><dt id="stat-families">0</dt><dd>языковых семей</dd></div>
+          <div><dt id="stat-regions">0</dt><dd>регионов и стран</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__card" aria-hidden="true">
+        <div class="code">
+          <div class="code__bar"><span></span><span></span><span></span><i>unity.js</i></div>
+          <pre class="code__body"><code id="typed"></code><span class="caret"></span></pre>
+          <div class="code__out"><b>→</b> КОД ЕДИНСТВА СОБРАН</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILIES -->
+  <section class="section" id="families">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">01 · генеалогия языков</p>
+        <h2>Семь языковых семей</h2>
+        <p class="section__lead">
+          У языков одной семьи есть общий предок. Выберите семью,
+          чтобы увидеть её языки и связанные с ними традиции в нашей коллекции.
+        </p>
+      </header>
+      <div class="families" id="families-grid"></div>
+      <p class="hint" id="families-hint">Нажмите на ветвь, чтобы отфильтровать народы. Повторное нажатие снимает фильтр.</p>
+    </div>
+  </section>
+
+  <!-- PEOPLES -->
+  <section class="section section--tint" id="peoples">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">02 · коллекция</p>
+        <h2>Народы и их коды</h2>
+        <p class="section__lead">
+          Найдите карточку по названию народа, языка или региона.
+          Рисунки показывают предметы и блюда, о которых рассказывают карточки.
+        </p>
+      </header>
+
+      <div class="toolbar">
+        <label class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Найти народ, язык или регион…" autocomplete="off" aria-label="Поиск по коллекции">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Фильтр по семьям"></div>
+      </div>
+
+      <p class="count" id="count"></p>
+      <div class="peoples" id="peoples-grid"></div>
+      <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуйте другой запрос — или сбросьте фильтр.</p>
+    </div>
+  </section>
+
+  <!-- CONSTRUCTOR -->
+  <section class="section" id="constructor">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">03 · конструктор</p>
+        <h2>Собери свой код единства</h2>
+        <p class="section__lead">
+          Выберите праздник, ремесло, музыку и угощение.
+          Открытка обновляется сразу. Её можно скачать в PNG или распечатать.
+        </p>
+      </header>
+
+      <div class="builder">
+        <div class="builder__controls" id="builder-controls"></div>
+
+        <div class="builder__result">
+          <canvas class="postcard" id="postcard" width="1200" height="840" aria-hidden="true"></canvas>
+          <p class="visually-hidden" id="builder-code" aria-live="polite"></p>
+          <div class="builder__actions">
+            <button class="btn btn--solid" id="builder-download" type="button">Скачать PNG</button>
+            <button class="btn btn--ghost" id="builder-random" type="button">Случайный код</button>
+            <button class="btn btn--ghost" id="builder-copy" type="button">Копировать текст</button>
+            <button class="btn btn--ghost" id="builder-print" type="button">Печать</button>
+          </div>
+          <p class="builder__note" id="builder-note" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section section--tint" id="quiz">
+    <div class="wrap wrap--narrow">
+      <header class="section__head">
+        <p class="eyebrow">04 · проверка</p>
+        <h2>К какой семье относится язык?</h2>
+        <p class="section__lead">Семь вопросов по языковым семьям из атласа.</p>
+      </header>
+
+      <div class="quiz" id="quiz-card">
+        <div class="quiz__top">
+          <span class="quiz__step" id="quiz-step"></span>
+          <span class="quiz__score" id="quiz-score">0 верно</span>
+        </div>
+        <div class="quiz__bar"><i id="quiz-progress"></i></div>
+        <h3 class="quiz__q" id="quiz-q">Загрузка…</h3>
+        <div class="quiz__options" id="quiz-options"></div>
+        <p class="quiz__feedback" id="quiz-feedback" role="status"></p>
+        <div class="quiz__nav">
+          <button class="btn btn--solid" id="quiz-next" type="button" disabled>Дальше</button>
+          <button class="btn btn--ghost" id="quiz-restart" type="button">Заново</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__col">
+        <h2>О проекте</h2>
+        <p>
+          «Код единства» — интерактивный сайт о народах России. Он показывает то, что не видно
+          на карте: за разными языками, праздниками и ремёслами стоит общая структура —
+          родство, забота, память. Разные названия, один смысл.
+        </p>
+        <p>
+          Проект сделан для фестиваля компьютерного творчества «Поколение IT» (г. Липецк),
+          тема 2026/27 учебного года — «Код единства», Год единства народов России.
+        </p>
+      </div>
+      <div class="about__col">
+        <h3>Автор</h3>
+        <p class="author">
+          <b>Иноземцев Захар</b>, 14 лет<br>
+          МБОУ гимназия № 12, г. Липецк<br>
+          <span class="muted">Куратор: Волкова Алла Александровна</span>
+        </p>
+        <h3>Как сделано</h3>
+        <p class="muted">HTML, CSS, JavaScript без сторонних библиотек. Данные о народах — в отдельном массиве, отрисовка на клиенте. Работает офлайн и на телефоне.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="sources">
+        <p><b>Источники</b></p>
+        <ul>
+          <li><a href="https://iling-ran.ru/web/ru/jazykirf">Институт языкознания РАН — Список языков России</a></li>
+          <li><a href="https://rosstat.gov.ru/vpn/2020/Tom5_Nacionalnyj_sostav_i_vladenie_yazykami">Росстат — Национальный состав и владение языками</a></li>
+          <li><a href="https://music-museum.ru/collections/expomusic/bashkirskij-kuraj.html">Российский национальный музей музыки — Башкирский курай</a></li>
+          <li><a href="https://soigsi.com/books/Sokaevasbornik.pdf#page=142">Северо-Осетинский институт гуманитарных исследований — рассказы о Джеоргуыба</a></li>
+          <li><a href="https://ich.unesco.org/en/RL/culture-of-sumanak-sumalak-cooking-02336">ЮНЕСКО — традиция приготовления сумаляка</a></li>
+          <li><a href="https://www.kalmykheritage.socanth.cam.ac.uk/common/kalmyksinrussia.php?classif=25&amp;language=ru">Калмыцкое культурное наследие — борцоки к Цаган Сар</a></li>
+        </ul>
+        <p class="muted">Рисунки предметов схематические. Открытка и страницы сайта работают без подключения к интернету.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>Код единства · 2026</span>
+    <span><a href="index.html">Титульная страница</a> · <a href="#top">Наверх ↑</a></span>
+  </div>
+</footer>
+
+<script src="postcard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
